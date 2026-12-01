@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="id"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kementerian Haji dan Umrah - Portal Resmi</title>
+    <style>
+        /* Global Reset & Variabel Warna */
+        :root {
+            --primary-color: #c9a961;
+            --primary-dark: #a3833b;
+            --secondary-color: #004d26;
+            --text-color: #1a1410;
+            --bg-color: #fff8e7;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Navigasi */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-title-main {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            line-height: 1.2;
+        }
+        .logo-title-sub {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .header-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Hero Section / Banner Utama */
+        .hero {
+            background: linear-gradient(rgba(0, 77, 38, 0.8), rgba(0, 77, 38, 0.8)), url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero-tag {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .hero-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .hero-description {
+            font-size: 15px;
+            color: #e2e8f0;
+            margin-bottom: 25px;
+        }
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .hero-button:hover {
+            background: #f0f0f0;
+        }
+
+        /* Container Umum */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .section-header h2 {
+            font-size: 22px;
+            color: var(--secondary-color);
+        }
+
+        /* Layout Grid Berita Populer & Sidebar */
+        .populer-with-sidebar {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        .populer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Kartu Berita (News Card) */
+        .news-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-4px);
+        }
+        .news-card-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+        .news-card-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .news-card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+        .news-card-category {
+            color: var(--primary-dark);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .news-card-title {
+            font-size: 15px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .news-card-excerpt {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        .news-card-read-more {
+            font-size: 13px;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        /* Sidebar Informasi (Pengumuman) */
+        .info-board {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .info-section {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .info-section-header h3 {
+            font-size: 16px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 6px;
+        }
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .news-card-simple {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .news-card-simple-image img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .news-card-simple-title {
+            font-size: 13px;
+            color: #2d3748;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+        .news-card-simple-date {
+            font-size: 11px;
+            color: #718096;
+        }
+
+        /* Footer */
+        footer {
+            background: #002211;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 13px;
+            color: #cbd5e0;
+        }
+
+        /* Responsif untuk Layar Kecil */
+        @media (max-width: 900px) {
+            .populer-with-sidebar {
+                grid-template-columns: 1fr;
+            }
+            .header-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header>
+        <div class="header-container">
+            <div class="header-logo">
+                <div class="logo-text">
+                    <span class="logo-title-main" style="color: rgb(0, 0, 0); font-size: 16px; padding: 0px; border-radius: 0px; text-align: start;">Kementerian Haji dan Umrah
+</span>
+                    <span class="logo-title-sub">Kabupaten Bungo</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a class="nav-link" href="#">Beranda</a>
+                <a class="nav-link" href="#">Profil</a>
+                <a class="nav-link" href="https://haji.go.id/berita?category=Daerah">Berita daerah</a>
+                <a class="nav-link" href="https://haji.go.id/layanan">Layanan</a>
+                <a class="nav-link" href="https://haji.go.id/estimasi-keberangkatan">Data &amp; Informasi</a>
+                <a class="nav-link" href="https://haji.go.id/regulasi">Regulasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Banner -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">Berita Terkini</span>
+                <h1 class="hero-title">Pelatihan Petugas PPIH Arab Saudi Resmi Dibuka, Menhaj Tegaskan Komitmen Pelayanan Terbaik</h1>
+                <p class="hero-description">Menteri Haji dan Umrah menekankan pentingnya profesionalisme dan dedikasi tinggi bagi seluruh petugas dalam melayani jemaah.</p>
+                <a class="hero-button" href="#">Baca Selengkapnya →</a>
+            </div>
+        </section>
+
+        <!-- Berita Populer & Sidebar Pengumuman -->
+        <section class="container">
+            <div class="section-header">
+                <h2>Berita Populer</h2>
+            </div>
+            <div class="populer-with-sidebar">
+                <!-- Kolom Utama Berita Populer -->
+                <div class="populer-main">
+                    <div class="populer-grid">
+                        <div class="news-card">
+                            <div class="news-card-image" style="background-image: url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&amp;fit=crop&amp;w=500&amp;q=80');"></div>
+                            <div class="news-card-body">
+                                <div class="news-card-meta">
+                                    <span class="news-card-category">Nasional</span>
+                                    <span>30 November 2026</span>
+                                </div>
+                                <h3 class="news-card-title">Petugas Haji Harus Kuasai Regulasi, Fikih, dan Wawasan Kebangsaan</h3>
+                                <p class="news-card-excerpt">Penguasaan regulasi haji serta pemahaman mendalam menjadi bekal penting...</p>
+                                <a class="news-card-read-more" href="#">Baca Selengkapnya →</a>
+                            </div>
+                        </div>
+                        <div class="news-card">
+                            <div class="news-card-image" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=500&amp;q=80');"></div>
+                            </div></div></div></div></section></main></body></html>
